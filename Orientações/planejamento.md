@@ -3,6 +3,8 @@ Fase 1 — Base
 2. Implementar o ambiente e obstáculos.
 3. Implementar seed.
 4. Implementar validação.
+5. Testes Automatizados da Fase 1
+'''python -m unittest discover -s testes -v'''
 
 Fase 2 — Grafos
 1. Implementar a estrutura do grafo.
