@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Hashable
 
 from grafo.grafo import Grafo
+from .reconstrucao import reconstruir_caminho
 
 
 @dataclass
@@ -50,7 +51,7 @@ class Buscas:
                     predecessores[vizinho] = atual
                     fila.append(vizinho)
 
-        caminho = self._reconstruir_caminho(predecessores, inicio, objetivo)
+        caminho = reconstruir_caminho(predecessores, inicio, objetivo)
         return ResultadoBusca(bool(caminho), ordem, predecessores, caminho)
 
     def dfs(self, inicio: Hashable = "S", objetivo: Hashable = "G") -> ResultadoBusca:
@@ -73,7 +74,7 @@ class Buscas:
                     predecessores[vizinho] = atual
                     pilha.append(vizinho)
 
-        caminho = self._reconstruir_caminho(predecessores, inicio, objetivo)
+        caminho = reconstruir_caminho(predecessores, inicio, objetivo)
         return ResultadoBusca(bool(caminho), ordem, predecessores, caminho)
 
     def _validar_extremos(self, inicio: Hashable, objetivo: Hashable) -> None:
@@ -81,19 +82,3 @@ class Buscas:
             raise KeyError(f"Vértice inicial inexistente: {inicio!r}.")
         if objetivo not in self.grafo.vertices:
             raise KeyError(f"Vértice objetivo inexistente: {objetivo!r}.")
-
-    @staticmethod
-    def _reconstruir_caminho(
-        predecessores: dict[Hashable, Hashable | None],
-        inicio: Hashable,
-        objetivo: Hashable,
-    ) -> list[Hashable]:
-        if objetivo not in predecessores:
-            return []
-        caminho = []
-        atual: Hashable | None = objetivo
-        while atual is not None:
-            caminho.append(atual)
-            atual = predecessores[atual]
-        caminho.reverse()
-        return caminho if caminho and caminho[0] == inicio else []
