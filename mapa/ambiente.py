@@ -1,7 +1,8 @@
 """Representação lógica do ambiente e geração de obstáculos retangulares."""
 
+from collections import deque
 from dataclasses import dataclass
-import random
+from .seed import GeradorSeed
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,7 @@ class Retangulo:
 
 
 class Ambiente:
-    """Mapa bidimensional e seus obstáculos. Seed será integrada em etapa própria."""
+    """Mapa bidimensional e seus obstáculos, gerados de forma reproduzível."""
 
     LARGURA_PADRAO = 100
     ALTURA_PADRAO = 100
@@ -53,6 +54,7 @@ class Ambiente:
         inicio: tuple[float, float] = INICIO_PADRAO,
         objetivo: tuple[float, float] = OBJETIVO_PADRAO,
         quantidade_obstaculos: int = QUANTIDADE_OBSTACULOS,
+        seed: int | None = None,
     ) -> None:
         if largura <= 0 or altura <= 0:
             raise ValueError("As dimensões do ambiente devem ser positivas.")
@@ -63,6 +65,8 @@ class Ambiente:
         self.inicio = inicio
         self.objetivo = objetivo
         self.quantidade_obstaculos = quantidade_obstaculos
+        self.seed = seed
+        self._gerador = GeradorSeed(seed)
         self.obstaculos: list[Retangulo] = []
         self._validar_posicao_robo(*inicio)
         self._validar_posicao_robo(*objetivo)
@@ -89,10 +93,10 @@ class Ambiente:
         gerados: list[Retangulo] = []
         for _ in range(self.quantidade_obstaculos):
             for _tentativa in range(self.MAX_TENTATIVAS_POR_OBSTACULO):
-                largura = random.randint(self.DIMENSAO_MINIMA_OBSTACULO, self.DIMENSAO_MAXIMA_OBSTACULO)
-                altura = random.randint(self.DIMENSAO_MINIMA_OBSTACULO, self.DIMENSAO_MAXIMA_OBSTACULO)
-                x = random.randint(0, int(self.largura - largura))
-                y = random.randint(0, int(self.altura - altura))
+                largura = self._gerador.inteiro(self.DIMENSAO_MINIMA_OBSTACULO, self.DIMENSAO_MAXIMA_OBSTACULO)
+                altura = self._gerador.inteiro(self.DIMENSAO_MINIMA_OBSTACULO, self.DIMENSAO_MAXIMA_OBSTACULO)
+                x = self._gerador.inteiro(0, int(self.largura - largura))
+                y = self._gerador.inteiro(0, int(self.altura - altura))
                 candidato = Retangulo(x, y, largura, altura)
                 if candidato.contem_ponto(*self.inicio) or candidato.contem_ponto(*self.objetivo):
                     continue
@@ -106,6 +110,47 @@ class Ambiente:
                 raise RuntimeError("Não foi possível posicionar todos os obstáculos sem colisões.")
         self.obstaculos = gerados
         return self.obstaculos.copy()
+
+    def existe_caminho(self) -> bool:
+        """Verifica em grade se o robô consegue alcançar G a partir de S.
+
+        Cada posição inteira da grade representa o canto inferior esquerdo do
+        robô 2x2. Movimentos permitidos na validação: uma unidade por vez,
+        horizontal ou vertical.
+        """
+        inicio = (int(self.inicio[0]), int(self.inicio[1]))
+        objetivo = (int(self.objetivo[0]), int(self.objetivo[1]))
+        if inicio != self.inicio or objetivo != self.objetivo:
+            raise ValueError("A validação em grade requer S e G em coordenadas inteiras.")
+        if not self.robo_livre(*inicio) or not self.robo_livre(*objetivo):
+            return False
+
+        fila = deque([inicio])
+        visitadas = {inicio}
+        movimentos = ((1, 0), (-1, 0), (0, 1), (0, -1))
+        while fila:
+            x, y = fila.popleft()
+            if (x, y) == objetivo:
+                return True
+            for dx, dy in movimentos:
+                vizinho = (x + dx, y + dy)
+                if vizinho not in visitadas and self.robo_livre(*vizinho):
+                    visitadas.add(vizinho)
+                    fila.append(vizinho)
+        return False
+
+    def gerar_ambiente_validado(self, max_tentativas: int = 100) -> list[Retangulo]:
+        """Gera obstáculos até obter mapa conectando S a G, ou falha com limite."""
+        if max_tentativas <= 0:
+            raise ValueError("max_tentativas deve ser maior que zero.")
+        for _ in range(max_tentativas):
+            self.gerar_obstaculos()
+            if self.existe_caminho():
+                return self.obstaculos.copy()
+        self.obstaculos = []
+        raise RuntimeError(
+            f"Não foi gerado um mapa válido após {max_tentativas} tentativas."
+        )
 
     def _retangulo_robo(self, x: float, y: float) -> Retangulo:
         return Retangulo(x, y, self.TAMANHO_ROBO, self.TAMANHO_ROBO)
