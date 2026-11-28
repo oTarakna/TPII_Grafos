@@ -62,22 +62,23 @@ class Buscas:
         """Busca em profundidade iterativa usando uma pilha LIFO."""
         self._validar_extremos(inicio, objetivo)
         inicio_tempo = perf_counter()
-        pilha = [inicio]
-        visitados = {inicio}
+        pilha = [(inicio, None)]
         ordem = []
-        predecessores = {inicio: None}
+        predecessores: dict[Hashable, Hashable | None] = {}
 
         while pilha:
-            atual = pilha.pop()
+            atual, predecessor = pilha.pop()
+            if atual in predecessores:
+                continue
+            # Registra o predecessor apenas quando o vértice é visitado.
+            predecessores[atual] = predecessor
             ordem.append(atual)
             if atual == objetivo:
                 break
             # Inverter preserva na DFS a ordem em que os vizinhos foram armazenados.
             for vizinho, _peso in reversed(self.grafo.lista_adjacencia[atual]):
-                if vizinho not in visitados:
-                    visitados.add(vizinho)
-                    predecessores[vizinho] = atual
-                    pilha.append(vizinho)
+                if vizinho not in predecessores:
+                    pilha.append((vizinho, atual))
 
         tempo = perf_counter() - inicio_tempo
         caminho = reconstruir_caminho(predecessores, inicio, objetivo)

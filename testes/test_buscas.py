@@ -40,6 +40,21 @@ class TestBuscas(unittest.TestCase):
         self.assertEqual(resultado.vertices_visitados, len(resultado.ordem_visita))
         self.assertEqual(resultado.vertices_no_caminho, len(resultado.caminho))
 
+    def test_dfs_registra_predecessor_do_ramo_explorado_em_grafo_com_ciclo(self):
+        grafo = Grafo()
+        grafo.adicionar_vertice("S", (0, 0))
+        grafo.adicionar_vertice("A", (1, 0))
+        grafo.adicionar_vertice("G", (1, 1))
+        grafo.adicionar_aresta("S", "A")
+        grafo.adicionar_aresta("S", "G")
+        grafo.adicionar_aresta("A", "G")
+
+        resultado = Buscas(grafo).dfs()
+
+        self.assertEqual(resultado.ordem_visita, ["S", "A", "G"])
+        self.assertEqual(resultado.predecessores["G"], "A")
+        self.assertEqual(resultado.caminho, ["S", "A", "G"])
+
     def test_buscas_informam_quando_objetivo_nao_e_alcancavel(self):
         grafo = self.criar_grafo_conectado()
 
