@@ -1,6 +1,7 @@
 """Busca em largura e profundidade sobre o Grafo do projeto."""
 
 from collections import deque
+from time import perf_counter
 from dataclasses import dataclass
 from typing import Hashable
 
@@ -16,6 +17,7 @@ class ResultadoBusca:
     ordem_visita: list[Hashable]
     predecessores: dict[Hashable, Hashable | None]
     caminho: list[Hashable]
+    tempo_execucao: float
 
     @property
     def vertices_visitados(self) -> int:
@@ -35,6 +37,7 @@ class Buscas:
     def bfs(self, inicio: Hashable = "S", objetivo: Hashable = "G") -> ResultadoBusca:
         """Busca em largura usando uma fila FIFO."""
         self._validar_extremos(inicio, objetivo)
+        inicio_tempo = perf_counter()
         fila = deque([inicio])
         visitados = {inicio}
         ordem = []
@@ -51,12 +54,14 @@ class Buscas:
                     predecessores[vizinho] = atual
                     fila.append(vizinho)
 
+        tempo = perf_counter() - inicio_tempo
         caminho = reconstruir_caminho(predecessores, inicio, objetivo)
-        return ResultadoBusca(bool(caminho), ordem, predecessores, caminho)
+        return ResultadoBusca(bool(caminho), ordem, predecessores, caminho, tempo)
 
     def dfs(self, inicio: Hashable = "S", objetivo: Hashable = "G") -> ResultadoBusca:
         """Busca em profundidade iterativa usando uma pilha LIFO."""
         self._validar_extremos(inicio, objetivo)
+        inicio_tempo = perf_counter()
         pilha = [inicio]
         visitados = {inicio}
         ordem = []
@@ -74,8 +79,9 @@ class Buscas:
                     predecessores[vizinho] = atual
                     pilha.append(vizinho)
 
+        tempo = perf_counter() - inicio_tempo
         caminho = reconstruir_caminho(predecessores, inicio, objetivo)
-        return ResultadoBusca(bool(caminho), ordem, predecessores, caminho)
+        return ResultadoBusca(bool(caminho), ordem, predecessores, caminho, tempo)
 
     def _validar_extremos(self, inicio: Hashable, objetivo: Hashable) -> None:
         if inicio not in self.grafo.vertices:
