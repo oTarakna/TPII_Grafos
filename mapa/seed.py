@@ -15,3 +15,9 @@ class GeradorSeed:
         if minimo > maximo:
             raise ValueError("O limite mínimo não pode ser maior que o máximo.")
         return self._random.randint(minimo, maximo)
+
+    def real(self, minimo: float, maximo: float) -> float:
+        """Retorna número real no intervalo [minimo, maximo]."""
+        if minimo > maximo:
+            raise ValueError("O limite mínimo não pode ser maior que o máximo.")
+        return self._random.uniform(minimo, maximo)
