@@ -56,3 +56,9 @@ python -m unittest discover -s testes -v
 
 O número `N` corresponde às amostras aleatórias; os vértices `S` e `G` são adicionados além delas. BFS e DFS encontram caminhos no grafo construído, mas não garantem o caminho de menor distância geométrica.
 
+## Equipe
+
+- Davi Vitor Santos Mota
+- Isabely Cristina Barbosa Beça
+- Thiago Silva dos Santos
+- Vicktor Eduardo Almeida Pinheiro
