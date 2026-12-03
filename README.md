@@ -52,30 +52,6 @@ Os testes estão na pasta `testes`. Para executá-los a partir da raiz do projet
 python -m unittest discover -s testes -v
 ```
 
-## Organização dos arquivos
-
-```text
-.
-├── buscas/
-│   ├── buscas.py          # BFS e DFS
-│   ├── metricas.py        # Métricas dos caminhos e das buscas
-│   └── reconstrucao.py    # Reconstrução por predecessores
-├── grafo/
-│   ├── grafo.py           # Grafo e lista de adjacência
-│   └── prm/
-│       ├── amostragem.py  # Amostras de pontos livres
-│       ├── colisoes.py    # Verificação de colisão
-│       ├── construtor.py  # Construção do PRM
-│       └── vizinhos.py    # Seleção dos vizinhos mais próximos
-├── mapa/
-│   ├── ambiente.py       # Ambiente e obstáculos
-│   ├── seed.py           # Gerador aleatório reproduzível
-│   └── validacao.py      # Validação de conectividade do mapa
-├── testes/               # Testes automatizados
-├── Orientações/          # Enunciado e planejamento do trabalho
-└── visualizacao.py       # Interface gráfica e ponto de entrada
-```
-
 ## Observações
 
 O número `N` corresponde às amostras aleatórias; os vértices `S` e `G` são adicionados além delas. BFS e DFS encontram caminhos no grafo construído, mas não garantem o caminho de menor distância geométrica.
