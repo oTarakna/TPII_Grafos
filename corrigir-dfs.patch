@@ -1,0 +1,58 @@
+--- a/buscas/buscas.py
++++ b/buscas/buscas.py
+@@ -62,22 +62,23 @@
+         """Busca em profundidade iterativa usando uma pilha LIFO."""
+         self._validar_extremos(inicio, objetivo)
+         inicio_tempo = perf_counter()
+-        pilha = [inicio]
+-        visitados = {inicio}
++        pilha = [(inicio, None)]
+         ordem = []
+-        predecessores = {inicio: None}
++        predecessores: dict[Hashable, Hashable | None] = {}
+ 
+         while pilha:
+-            atual = pilha.pop()
++            atual, predecessor = pilha.pop()
++            if atual in predecessores:
++                continue
++            # Registra o predecessor apenas quando o vértice é visitado.
++            predecessores[atual] = predecessor
+             ordem.append(atual)
+             if atual == objetivo:
+                 break
+             # Inverter preserva na DFS a ordem em que os vizinhos foram armazenados.
+             for vizinho, _peso in reversed(self.grafo.lista_adjacencia[atual]):
+-                if vizinho not in visitados:
+-                    visitados.add(vizinho)
+-                    predecessores[vizinho] = atual
+-                    pilha.append(vizinho)
++                if vizinho not in predecessores:
++                    pilha.append((vizinho, atual))
+ 
+         tempo = perf_counter() - inicio_tempo
+         caminho = reconstruir_caminho(predecessores, inicio, objetivo)
+--- a/testes/test_buscas.py
++++ b/testes/test_buscas.py
+@@ -40,6 +40,21 @@
+         self.assertEqual(resultado.vertices_visitados, len(resultado.ordem_visita))
+         self.assertEqual(resultado.vertices_no_caminho, len(resultado.caminho))
+ 
++    def test_dfs_registra_predecessor_do_ramo_explorado_em_grafo_com_ciclo(self):
++        grafo = Grafo()
++        grafo.adicionar_vertice("S", (0, 0))
++        grafo.adicionar_vertice("A", (1, 0))
++        grafo.adicionar_vertice("G", (1, 1))
++        grafo.adicionar_aresta("S", "A")
++        grafo.adicionar_aresta("S", "G")
++        grafo.adicionar_aresta("A", "G")
++
++        resultado = Buscas(grafo).dfs()
++
++        self.assertEqual(resultado.ordem_visita, ["S", "A", "G"])
++        self.assertEqual(resultado.predecessores["G"], "A")
++        self.assertEqual(resultado.caminho, ["S", "A", "G"])
++
+     def test_buscas_informam_quando_objetivo_nao_e_alcancavel(self):
+         grafo = self.criar_grafo_conectado()
+ 

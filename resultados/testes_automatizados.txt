@@ -1,0 +1,23 @@
+test_bfs_encontra_caminho_com_menos_arestas (test_buscas.TestBuscas.test_bfs_encontra_caminho_com_menos_arestas) ... ok
+test_buscas_informam_quando_objetivo_nao_e_alcancavel (test_buscas.TestBuscas.test_buscas_informam_quando_objetivo_nao_e_alcancavel) ... ok
+test_buscas_nao_modificam_o_grafo (test_buscas.TestBuscas.test_buscas_nao_modificam_o_grafo) ... ok
+test_dfs_encontra_caminho_e_registra_visitas (test_buscas.TestBuscas.test_dfs_encontra_caminho_e_registra_visitas) ... ok
+test_dfs_registra_predecessor_do_ramo_explorado_em_grafo_com_ciclo (test_buscas.TestBuscas.test_dfs_registra_predecessor_do_ramo_explorado_em_grafo_com_ciclo) ... ok
+test_canto_robo_e_contato_na_borda (test_experimentos.TestExperimentos.test_canto_robo_e_contato_na_borda) ... ok
+test_cenario_sem_conexoes_nao_registra_distancia_zero (test_experimentos.TestExperimentos.test_cenario_sem_conexoes_nao_registra_distancia_zero) ... ok
+test_mapa_livre_reprodutivel (test_experimentos.TestExperimentos.test_mapa_livre_reprodutivel) ... ok
+test_segmento_cruza_obstaculo_entre_amostras (test_experimentos.TestExperimentos.test_segmento_cruza_obstaculo_entre_amostras) ... ok
+test_gera_quantidade_e_dimensoes_dos_obstaculos (test_fase1.TestAmbiente.test_gera_quantidade_e_dimensoes_dos_obstaculos) ... ok
+test_mesma_seed_reproduz_obstaculos (test_fase1.TestAmbiente.test_mesma_seed_reproduz_obstaculos) ... ok
+test_robo_2x2_detecta_colisao_e_limite (test_fase1.TestAmbiente.test_robo_2x2_detecta_colisao_e_limite) ... ok
+test_geracao_validada_deixa_caminho_livre (test_fase1.TestValidacao.test_geracao_validada_deixa_caminho_livre) ... ok
+test_grade_detecta_mapa_livre_e_mapa_bloqueado (test_fase1.TestValidacao.test_grade_detecta_mapa_livre_e_mapa_bloqueado) ... ok
+test_aceita_peso_informado_e_calcula_metricas (test_grafo.TestGrafo.test_aceita_peso_informado_e_calcula_metricas) ... ok
+test_aresta_e_bidirecional_com_peso_euclidiano (test_grafo.TestGrafo.test_aresta_e_bidirecional_com_peso_euclidiano) ... ok
+test_rejeita_aresta_duplicada_e_vertice_inexistente (test_grafo.TestGrafo.test_rejeita_aresta_duplicada_e_vertice_inexistente) ... ok
+test_vertices_criam_listas_de_adjacencia_vazias (test_grafo.TestGrafo.test_vertices_criam_listas_de_adjacencia_vazias) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.193s
+
+OK

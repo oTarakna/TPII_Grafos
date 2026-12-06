@@ -1,0 +1,45 @@
+{
+  "data_utc": "2026-12-03T14:42:07.726985+00:00",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "arquitetura": "AMD64",
+  "processador": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "processadores_logicos": 16,
+  "repositorio": "https://github.com/oTarakna/TPII_Grafos",
+  "commit_base": "acfbf16c37f8e4e36d3fd96183a4f703aef40816",
+  "alteracao_base": "Checagem continua de colisao em grafo/prm/colisoes.py",
+  "parametros": {
+    "seed": 101,
+    "k": 5,
+    "amostras": [
+      50,
+      100,
+      200,
+      500
+    ],
+    "repeticoes_grafo": 10,
+    "repeticoes_buscas": 30,
+    "saida": "resultados"
+  },
+  "protocolo": "Mapa fixo. Amostras com mesma seed e prefixos compartilhados. 1 aquecimento por cenario. Construcao inclui amostragem, vizinhos e colisoes; exclui geracao/validacao do mapa. Tempo externo das buscas inclui reconstrucao; exclui metricas e auditoria. Ordem BFS/DFS alternada. Medianas de repeticoes do mesmo grafo; nao sao seeds independentes.",
+  "hashes_fontes_sha256": {
+    "auditoria_experimentos.py": "85dc080aacce71af52c99636e784c99b6b7e9aec0fac34ad75f89d98543cd6c2",
+    "experimentos.py": "92654de624a6bfb78caeeb49ece5c660c865645f2fa0cc4b45b1ddc90be59bd6",
+    "visualizacao.py": "8f8a7a0a7ebe7686e066c1ec7ed05412c27872747bafb51bce620dce1bd56050",
+    "buscas\\buscas.py": "6099eeacf5b29cae61705cfa1c0076887163930165e2da225a09f3245a629efa",
+    "buscas\\metricas.py": "b64e6335a3e43a5a0c012f56b708bdb958cb490042848473c28f5d5e177e8119",
+    "buscas\\reconstrucao.py": "200463ebd986c7e40df2540bac65fe136cbbf0f6be16098cdf82caafcaf4d8df",
+    "grafo\\grafo.py": "2f2bc23a703c4451739bbaf36351696b519d7a9a65a3b03e7a0496c5b1f5fbb8",
+    "mapa\\ambiente.py": "0c13721f1c0bde3530a1d33bfaff0ca562a9ffe0190bd1acf0f335ac5f93564d",
+    "mapa\\seed.py": "7e4fcb37957976b1756f5bca8ad09f73101628c707d39a27db14a9cdb6c90adf",
+    "mapa\\validacao.py": "600ad282e9e02812a1844287b9012f92fd26637e87076e1ecc43d1e0465cabc6",
+    "testes\\test_buscas.py": "02966b1a0dedc16a148a30c3ec4570873e296ae5f8d1e010461aadd180650640",
+    "testes\\test_experimentos.py": "c29c06155e8857d3da2dbe61a6add2b981ed70996b03efd55d63fbb1183be8ab",
+    "testes\\test_fase1.py": "9838c71239bfc78ab1a2710c5f7d406fb31af33170e39de78636624027da255e",
+    "testes\\test_grafo.py": "7d9d0c327ef4bd90e90be58402faed5bfd7aebdf1347ad6115151225752824f2",
+    "grafo\\prm\\amostragem.py": "60e39eb7c66573c0b4af45a6a37cba2a0b96810e69030ff22c20b0e960ccc3ac",
+    "grafo\\prm\\colisoes.py": "939fcdba2da3f43aab932c29aeb51c19a3114dc8ca5719c810d24d7d2822f48a",
+    "grafo\\prm\\construtor.py": "85ec2bb4861369a604e8f324b914ab6087ecc11a83074e84b3731912e40cfdb9",
+    "grafo\\prm\\vizinhos.py": "f9e0aa4421863c70b9fe96bfcabbe354518c6b422ef3ade868fcb09f274473ef"
+  }
+}

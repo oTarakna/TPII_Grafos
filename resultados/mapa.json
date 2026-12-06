@@ -1,0 +1,76 @@
+{
+  "seed": 101,
+  "largura": 100,
+  "altura": 100,
+  "inicio": [
+    5,
+    5
+  ],
+  "objetivo": [
+    95,
+    95
+  ],
+  "tamanho_robo": 2,
+  "obstaculos": [
+    {
+      "x": 69,
+      "y": 45,
+      "largura": 17,
+      "altura": 11
+    },
+    {
+      "x": 84,
+      "y": 64,
+      "largura": 15,
+      "altura": 8
+    },
+    {
+      "x": 28,
+      "y": 36,
+      "largura": 11,
+      "altura": 17
+    },
+    {
+      "x": 32,
+      "y": 24,
+      "largura": 15,
+      "altura": 9
+    },
+    {
+      "x": 56,
+      "y": 68,
+      "largura": 10,
+      "altura": 9
+    },
+    {
+      "x": 55,
+      "y": 59,
+      "largura": 11,
+      "altura": 9
+    },
+    {
+      "x": 14,
+      "y": 83,
+      "largura": 12,
+      "altura": 11
+    },
+    {
+      "x": 42,
+      "y": 34,
+      "largura": 17,
+      "altura": 18
+    },
+    {
+      "x": 51,
+      "y": 85,
+      "largura": 14,
+      "altura": 9
+    },
+    {
+      "x": 59,
+      "y": 27,
+      "largura": 14,
+      "altura": 8
+    }
+  ]
+}
