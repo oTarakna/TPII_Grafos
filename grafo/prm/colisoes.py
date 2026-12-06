@@ -32,6 +32,31 @@ class VerificadorColisao:
             y = inicio[1] + fracao * (fim[1] - inicio[1])
             if not self.ambiente.robo_livre(x, y):
                 return False
+        # A amostragem pode pular uma interseção curta perto de um canto.
+        # Confere também o segmento contínuo contra os retângulos expandidos
+        # pelo tamanho do robô. Contato sem sobreposição continua permitido.
+        tamanho = self.ambiente.TAMANHO_ROBO
+        for obstaculo in self.ambiente.obstaculos:
+            entrada, saida = 0.0, 1.0
+            limites = (
+                (obstaculo.x - tamanho, obstaculo.direita),
+                (obstaculo.y - tamanho, obstaculo.topo),
+            )
+            for eixo, (minimo, maximo) in enumerate(limites):
+                delta = fim[eixo] - inicio[eixo]
+                if delta == 0:
+                    if not minimo < inicio[eixo] < maximo:
+                        break
+                else:
+                    t1 = (minimo - inicio[eixo]) / delta
+                    t2 = (maximo - inicio[eixo]) / delta
+                    entrada = max(entrada, min(t1, t2))
+                    saida = min(saida, max(t1, t2))
+                    if entrada >= saida:
+                        break
+            else:
+                if entrada < saida:
+                    return False
         return True
 
     def aresta_livre(self, grafo: Grafo, origem: Hashable, destino: Hashable) -> bool:
