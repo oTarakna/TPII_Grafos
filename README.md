@@ -56,6 +56,25 @@ python -m unittest discover -s testes -v
 
 O número `N` corresponde às amostras aleatórias; os vértices `S` e `G` são adicionados além delas. BFS e DFS encontram caminhos no grafo construído, mas não garantem o caminho de menor distância geométrica.
 
+# Experimentos
+
+Este pacote contém a parte experimental, usando a seed **101**, N = 50, 100, 200 e 500 e k = 5. Há um experimento complementar de k = 1, 3, 5, 10 e 20, com N = 100.
+
+## Executar experimentos
+
+Python 3.10 ou superior. Experimentos e geração de HTML/SVG usam apenas biblioteca padrão. A interface original usa Tkinter.
+
+```powershell
+python -m unittest discover -s testes -v
+python experimentos.py --seed 101
+python gerar_relatorio.py
+python visualizacao.py
+```
+
+Os três primeiros comandos são independentes da interface gráfica. Depois de gerar o HTML, abra-o no navegador e escolha Imprimir > Salvar como PDF (A4, gráficos de fundo habilitados, cabeçalhos/rodapés do navegador desabilitados).
+
+Os dados são efetivamente recalculados; o tempo pode variar no seu computador. Um novo experimento sobrescreve os arquivos de `resultados` por padrão. Use `--saida outra_pasta` se quiser guardar uma rodada separada. O gerador do relatório lê `resultados/`.
+
 ## Equipe
 
 - Davi Vitor Santos Mota
